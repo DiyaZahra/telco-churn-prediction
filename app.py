@@ -14,7 +14,7 @@ bundle = load_bundle()
 model, scaler, columns = bundle["model"], bundle["scaler"], bundle["columns"]
 
 st.title("📉 Telco Customer Churn Predictor")
-st.write("add customers details to check")
+st.write("Enter the customer details to check their churn risk.")
 
 col1, col2 = st.columns(2)
 
@@ -46,7 +46,7 @@ if internet == "No":
     addon = "No internet service"
     online_security = online_backup = device_protection = addon
     tech_support = streaming_tv = streaming_movies = addon
-    st.caption("Internet nahi hai, isliye add-on services 'No internet service' hain.")
+    st.caption("No internet service, so the add-on services are not available.")
 else:
     st.subheader("Add-on services")
     c1, c2, c3 = st.columns(3)
@@ -89,10 +89,10 @@ if st.button("Predict", type="primary"):
     st.metric("Churn probability", f"{prob:.0%}")
     st.progress(float(prob))
     if prob >= 0.5:
-        st.error("⚠️ High churn risk — is customer ko retain karne ki koshish karo.")
+        st.error("⚠️ High churn risk. Consider a retention offer for this customer.")
     else:
         st.success("✅ Low churn risk.")
     st.caption(
-        "Model ko class_weight='balanced' pe train kiya gaya hai, isliye probabilities "
-        "churn ki taraf thori zyada jhuki hoti hain. Isko risk score samjho, exact chance nahi."
+        "The model was trained with balanced class weights, so probabilities lean "
+        "towards churn. Treat this as a risk score, not an exact chance."
     )
